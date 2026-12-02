@@ -1,0 +1,889 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123b5d">
+<title>Santa Librada Conecta | Plataforma educativa</title>
+
+<style>
+:root {
+  --azul: #123b5d;
+  --azul2: #1c5278;
+  --dorado: #e5b94f;
+  --fondo: #f4f7fb;
+  --blanco: #ffffff;
+  --texto: #243447;
+  --gris: #64748b;
+  --borde: #dce5ef;
+  --sombra: 0 8px 25px rgba(18,59,93,.09);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+  line-height: 1.6;
+  transition: .3s;
+}
+
+body.oscuro {
+  --fondo: #101c29;
+  --blanco: #192b3d;
+  --texto: #edf4fa;
+  --gris: #b3c1ce;
+  --borde: #34485b;
+  --sombra: 0 8px 25px rgba(0,0,0,.2);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+header {
+  background: var(--azul);
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--sombra);
+}
+
+.navbar {
+  max-width: 1150px;
+  margin: auto;
+  padding: 13px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.logo-icon {
+  background: var(--dorado);
+  color: var(--azul);
+  border-radius: 12px;
+  padding: 8px 10px;
+  font-weight: bold;
+}
+
+.navlinks {
+  display: flex;
+  align-items: center;
+  gap: 19px;
+}
+
+.navlinks a {
+  font-size: 14px;
+  color: white;
+}
+
+.navlinks a:hover {
+  color: var(--dorado);
+}
+
+.nav-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.nav-btn {
+  background: transparent;
+  color: white;
+  border: 1px solid rgba(255,255,255,.35);
+  padding: 8px 11px;
+  border-radius: 9px;
+}
+
+.menu-btn {
+  display: none;
+}
+
+.hero {
+  background: linear-gradient(120deg, #123b5d, #1c5278);
+  color: white;
+  padding: 75px 22px;
+}
+
+.hero-content {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.3fr .7fr;
+  gap: 35px;
+  align-items: center;
+}
+
+.etiqueta {
+  display: inline-block;
+  color: var(--dorado);
+  font-weight: bold;
+  margin-bottom: 14px;
+}
+
+.hero h1 {
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.12;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  color: #e2edf6;
+  max-width: 570px;
+  margin-bottom: 25px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 19px;
+  border-radius: 10px;
+  background: var(--dorado);
+  color: #17344d;
+  font-weight: bold;
+  border: none;
+}
+
+.btn-secundario {
+  background: transparent;
+  border: 1px solid white;
+  color: white;
+  margin-left: 8px;
+}
+
+.hero-illustration {
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 25px;
+  padding: 35px 20px;
+  text-align: center;
+}
+
+.hero-illustration .icono {
+  font-size: 85px;
+}
+
+.hero-illustration h3 {
+  margin-top: 12px;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 12px;
+  margin-top: 30px;
+  max-width: 540px;
+}
+
+.metric {
+  background: rgba(255,255,255,.1);
+  padding: 12px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.metric strong {
+  display: block;
+  font-size: 22px;
+  color: var(--dorado);
+}
+
+section {
+  padding: 65px 22px;
+  scroll-margin-top: 75px;
+}
+
+.contenedor {
+  max-width: 1100px;
+  margin: auto;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.section-title span {
+  color: #b58a26;
+  font-weight: bold;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.section-title h2 {
+  color: var(--azul2);
+  font-size: 30px;
+  margin: 5px 0;
+}
+
+.oscuro .section-title h2 {
+  color: #e4c36d;
+}
+
+.section-title p {
+  color: var(--gris);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.card {
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 17px;
+  padding: 23px;
+  box-shadow: var(--sombra);
+  transition: transform .2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.card-icon {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.card h3 {
+  margin-bottom: 8px;
+  color: var(--azul2);
+}
+
+.oscuro .card h3 {
+  color: #e4c36d;
+}
+
+.card p {
+  color: var(--gris);
+  font-size: 14px;
+}
+
+.card a {
+  display: inline-block;
+  margin-top: 14px;
+  color: #b58a26;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.accesos {
+  margin-top: -25px;
+  position: relative;
+}
+
+.acceso-card {
+  text-align: center;
+}
+
+.acceso-card .card-icon {
+  font-size: 35px;
+}
+
+.filtros {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.filtros input, .filtros select {
+  background: var(--blanco);
+  color: var(--texto);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 12px;
+  flex: 1;
+  min-width: 180px;
+}
+
+.aviso {
+  border-left: 4px solid var(--dorado);
+}
+
+.categoria {
+  display: inline-block;
+  background: #fff3cf;
+  color: #76520b;
+  padding: 4px 9px;
+  border-radius: 20px;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.oscuro .categoria {
+  background: #514321;
+  color: #ffe29a;
+}
+
+.tabla-contenedor {
+  overflow-x: auto;
+  background: var(--blanco);
+  border-radius: 15px;
+  border: 1px solid var(--borde);
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 550px;
+}
+
+th, td {
+  padding: 15px;
+  border-bottom: 1px solid var(--borde);
+  text-align: left;
+}
+
+th {
+  background: var(--azul);
+  color: white;
+}
+
+td {
+  color: var(--texto);
+}
+
+.nota {
+  margin-top: 14px;
+  color: var(--gris);
+  font-size: 13px;
+}
+
+.ingles {
+  background: linear-gradient(120deg, #123b5d, #1c5278);
+  color: white;
+}
+
+.ingles .section-title h2,
+.ingles .section-title p {
+  color: white;
+}
+
+.ingles .card {
+  color: var(--texto);
+}
+
+.about-box {
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  padding: 28px;
+  border-radius: 17px;
+  box-shadow: var(--sombra);
+}
+
+.about-box p {
+  margin-bottom: 12px;
+  color: var(--gris);
+}
+
+footer {
+  background: #0c2941;
+  color: white;
+  padding: 30px 22px;
+  text-align: center;
+}
+
+footer p {
+  font-size: 13px;
+  color: #cbd7e1;
+}
+
+#volver {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  border: none;
+  background: var(--dorado);
+  color: #17344d;
+  padding: 12px 15px;
+  border-radius: 50%;
+  font-size: 20px;
+  display: none;
+  z-index: 90;
+}
+
+#toast {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #123b5d;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 10px;
+  display: none;
+  z-index: 200;
+  box-shadow: var(--sombra);
+  width: max-content;
+  max-width: 90%;
+}
+
+@media(max-width:850px) {
+  .hero-content {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-illustration {
+    display: none;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .navlinks {
+    display: none;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: var(--azul);
+    padding: 20px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .navlinks.activo {
+    display: flex;
+  }
+}
+
+@media(max-width:560px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 55px 20px;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-secundario {
+    margin: 10px 0 0;
+  }
+
+  .section-title h2 {
+    font-size: 25px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav class="navbar">
+    <a href="#inicio" class="logo">
+      <span class="logo-icon">SL</span>
+      <span>Santa Librada Conecta</span>
+    </a>
+
+    <div class="navlinks" id="navlinks">
+      <a href="#avisos">Avisos</a>
+      <a href="#horarios">Horarios</a>
+      <a href="#actividades">Actividades</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#ingles">English</a>
+      <a href="#acerca">Acerca de</a>
+    </div>
+
+    <div class="nav-actions">
+      <button class="nav-btn" id="tema" aria-label="Cambiar tema">☾</button>
+      <button class="nav-btn menu-btn" id="menu" aria-label="Abrir menú">☰</button>
+    </div>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="hero-content">
+    <div>
+      <span class="etiqueta">● Prototipo demostrativo</span>
+      <h1>Bienvenidos a Santa Librada Conecta</h1>
+      <p>
+        Un espacio digital creado para facilitar el acceso a información,
+        avisos, actividades y recursos educativos de nuestra comunidad escolar.
+      </p>
+
+      <a href="#avisos" class="btn">Ver avisos</a>
+      <a href="#recursos" class="btn btn-secundario">Explorar recursos</a>
+
+      <div class="metrics">
+        <div class="metric">
+          <strong>01</strong>
+          <span>Comunidad</span>
+        </div>
+        <div class="metric">
+          <strong>24/7</strong>
+          <span>Acceso al prototipo</span>
+        </div>
+        <div class="metric">
+          <strong>100%</strong>
+          <span>Educativo</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-illustration">
+      <div class="icono">🎓</div>
+      <h3>Aprender y conectar</h3>
+      <p>La tecnología al servicio de la educación.</p>
+    </div>
+  </div>
+</section>
+
+<section class="accesos">
+  <div class="contenedor grid">
+    <a href="#avisos" class="card acceso-card">
+      <div class="card-icon">📢</div>
+      <h3>Avisos</h3>
+      <p>Consulta los comunicados escolares.</p>
+    </a>
+
+    <a href="#horarios" class="card acceso-card">
+      <div class="card-icon">🕒</div>
+      <h3>Horarios</h3>
+      <p>Revisa la información de horarios.</p>
+    </a>
+
+    <a href="#actividades" class="card acceso-card">
+      <div class="card-icon">🏫</div>
+      <h3>Actividades</h3>
+      <p>Conoce las actividades educativas.</p>
+    </a>
+  </div>
+</section>
+
+<section id="avisos">
+  <div class="contenedor">
+    <div class="section-title">
+      <span>Información escolar</span>
+      <h2>Avisos y comunicados</h2>
+      <p>Encuentra información importante de la comunidad educativa.</p>
+    </div>
+
+    <div class="filtros">
+      <input type="search" id="buscar" placeholder="Buscar un aviso...">
+      <select id="filtro">
+        <option value="todos">Todas las categorías</option>
+        <option value="general">General</option>
+        <option value="academico">Académico</option>
+        <option value="actividad">Actividades</option>
+      </select>
+    </div>
+
+    <div class="grid" id="lista-avisos">
+      <article class="card aviso" data-categoria="general">
+        <span class="categoria">General</span>
+        <h3>Información para estudiantes</h3>
+        <p>Consulta los comunicados y mantente pendiente de las novedades escolares.</p>
+      </article>
+
+      <article class="card aviso" data-categoria="academico">
+        <span class="categoria">Académico</span>
+        <h3>Organiza tus asignaciones</h3>
+        <p>Recuerda revisar las indicaciones de tus docentes y cumplir con tus actividades.</p>
+      </article>
+
+      <article class="card aviso" data-categoria="actividad">
+        <span class="categoria">Actividades</span>
+        <h3>Participación estudiantil</h3>
+        <p>Infórmate sobre las actividades educativas y eventos de la comunidad.</p>
+      </article>
+    </div>
+
+    <p class="nota">Avisos de ejemplo para la demostración del proyecto.</p>
+  </div>
+</section>
+
+<section id="horarios">
+  <div class="contenedor">
+    <div class="section-title">
+      <span>Organización</span>
+      <h2>Horarios de referencia</h2>
+      <p>Espacio destinado a consultar información de horarios.</p>
+    </div>
+
+    <div class="tabla-contenedor">
+      <table>
+        <thead>
+          <tr>
+            <th>Actividad</th>
+            <th>Horario</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Entrada</td>
+            <td>Por confirmar</td>
+            <td>Referencia</td>
+          </tr>
+          <tr>
+            <td>Clases</td>
+            <td>Por confirmar</td>
+            <td>Referencia</td>
+          </tr>
+          <tr>
+            <td>Recreo</td>
+            <td>Por confirmar</td>
+            <td>Referencia</td>
+          </tr>
+          <tr>
+            <td>Salida</td>
+            <td>Por confirmar</td>
+            <td>Referencia</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="nota">Los horarios son ilustrativos. Deben confirmarse con la institución.</p>
+  </div>
+</section>
+
+<section id="actividades">
+  <div class="contenedor">
+    <div class="section-title">
+      <span>Vida estudiantil</span>
+      <h2>Actividades escolares</h2>
+      <p>Un espacio para destacar la participación de los estudiantes.</p>
+    </div>
+
+    <div class="grid">
+      <article class="card">
+        <div class="card-icon">💻</div>
+        <h3>Proyectos tecnológicos</h3>
+        <p>Exposición de trabajos realizados por los estudiantes en el área de tecnología.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">📚</div>
+        <h3>Actividades académicas</h3>
+        <p>Iniciativas que promueven el aprendizaje y el desarrollo de conocimientos.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">🤝</div>
+        <h3>Convivencia escolar</h3>
+        <p>Actividades que fortalecen el compañerismo y la participación estudiantil.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="recursos">
+  <div class="contenedor">
+    <div class="section-title">
+      <span>Aprendizaje digital</span>
+      <h2>Recursos educativos</h2>
+      <p>Herramientas y páginas útiles para complementar tus estudios.</p>
+    </div>
+
+    <div class="grid">
+      <article class="card">
+        <div class="card-icon">🌐</div>
+        <h3>MDN Web Docs</h3>
+        <p>Documentación y materiales para aprender desarrollo web.</p>
+        <a href="https://developer.mozilla.org/es/" target="_blank" rel="noopener">Visitar recurso →</a>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">💡</div>
+        <h3>W3Schools</h3>
+        <p>Ejemplos y prácticas para aprender programación.</p>
+        <a href="https://www.w3schools.com/" target="_blank" rel="noopener">Visitar recurso →</a>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">🎨</div>
+        <h3>Canva</h3>
+        <p>Herramienta para crear presentaciones y diseños educativos.</p>
+        <a href="https://www.canva.com/" target="_blank" rel="noopener">Visitar recurso →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="ingles" id="ingles">
+  <div class="contenedor">
+    <div class="section-title">
+      <span>English corner</span>
+      <h2>Learn something new!</h2>
+      <p>Practice your English with useful school vocabulary.</p>
+    </div>
+
+    <div class="grid">
+      <article class="card">
+        <div class="card-icon">📖</div>
+        <h3>School</h3>
+        <p>Escuela. A place where students learn.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">👩‍🏫</div>
+        <h3>Teacher</h3>
+        <p>Profesor o profesora. A person who teaches.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">💻</div>
+        <h3>Computer</h3>
+        <p>Computadora. An electronic device used to work and study.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="acerca">
+  <div class="contenedor">
+    <div class="section-title">
+      <span>Conoce el proyecto</span>
+      <h2>Acerca de Santa Librada Conecta</h2>
+    </div>
+
+    <div class="about-box">
+      <p>
+        <strong>Santa Librada Conecta</strong> es un prototipo de plataforma
+        educativa diseñado para reunir información escolar en un solo espacio digital.
+      </p>
+
+      <p>
+        Su propósito es facilitar la consulta de avisos, horarios, actividades
+        y recursos de apoyo para estudiantes y docentes.
+      </p>
+
+      <p>
+        Este proyecto busca demostrar cómo la tecnología puede contribuir
+        a mejorar la comunicación y el acceso a la información dentro de la comunidad educativa.
+      </p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <h3>Santa Librada Conecta</h3>
+  <p>Prototipo académico · Entregable 2 · Elaborado por Adrián Cedeño · 2026</p>
+  <p>Centro Educativo Santa Librada</p>
+</footer>
+
+<button id="volver" aria-label="Volver arriba">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const menu = document.getElementById("menu");
+const navlinks = document.getElementById("navlinks");
+const tema = document.getElementById("tema");
+const buscar = document.getElementById("buscar");
+const filtro = document.getElementById("filtro");
+const volver = document.getElementById("volver");
+const toast = document.getElementById("toast");
+
+// MENÚ PARA CELULARES
+menu.addEventListener("click", () => {
+  navlinks.classList.toggle("activo");
+  menu.textContent = navlinks.classList.contains("activo") ? "✕" : "☰";
+});
+
+navlinks.querySelectorAll("a").forEach(enlace => {
+  enlace.addEventListener("click", () => {
+    navlinks.classList.remove("activo");
+    menu.textContent = "☰";
+  });
+});
+
+// MODO OSCURO
+tema.addEventListener("click", () => {
+  document.body.classList.toggle("oscuro");
+  tema.textContent = document.body.classList.contains("oscuro") ? "☀" : "☾";
+});
+
+// BUSCADOR Y FILTRO DE AVISOS
+function filtrarAvisos() {
+  const texto = buscar.value.toLowerCase();
+  const categoria = filtro.value;
+
+  document.querySelectorAll(".aviso").forEach(aviso => {
+    const contenido = aviso.textContent.toLowerCase();
+    const tipo = aviso.dataset.categoria;
+
+    const coincideTexto = contenido.includes(texto);
+    const coincideCategoria = categoria === "todos" || tipo === categoria;
+
+    aviso.style.display = coincideTexto && coincideCategoria ? "block" : "none";
+  });
+}
+
+buscar.addEventListener("input", filtrarAvisos);
+filtro.addEventListener("change", filtrarAvisos);
+
+// BOTÓN VOLVER ARRIBA
+window.addEventListener("scroll", () => {
+  volver.style.display = window.scrollY > 300 ? "block" : "none";
+});
+
+volver.addEventListener("click", () => {
+  window.scrollTo({top: 0, behavior: "smooth"});
+});
+
+// MENSAJE DE NOTIFICACIÓN
+function mostrarMensaje(mensaje) {
+  toast.textContent = mensaje;
+  toast.style.display = "block";
+
+  clearTimeout(window.toastTimer);
+  window.toastTimer = setTimeout(() => {
+    toast.style.display = "none";
+  }, 2500);
+}
+
+// AVISO PARA ELEMENTOS DE DEMOSTRACIÓN
+document.querySelectorAll(".demo").forEach(elemento => {
+  elemento.addEventListener("click", () => {
+    mostrarMensaje("Esta función forma parte del prototipo demostrativo.");
+  });
+});
+</script>
+
+</body>
+</html>
